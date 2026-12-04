@@ -59,38 +59,6 @@ auto-add workflow, or triage, adds it.
   (top-level `name`, `description`, `body` required; `type`, `projects`, `labels`, `title`
   optional).
 
-## CodeRabbit: not configured here
-
-Checked against CodeRabbit's own documentation on 2026-10-03:
-
-- **CodeRabbit does not read organisation-wide config from `.github`.** It reads it from a
-  separate repository that must be named `coderabbit`: "Create a repository named `coderabbit`
-  in your organization." CodeRabbit must be installed on that repository, which may be private.
-  A repository's own `.coderabbit.yaml` overrides the central file.
-  Source: https://docs.coderabbit.ai/configuration/central-configuration
-- **The key that skips PRs by author is `reviews.auto_review.ignore_usernames`**: "Skip reviews
-  for PRs authored by these usernames (exact match; not email addresses)". Type: array of
-  strings, default `[]`. Matching is exact and case-sensitive, with no wildcards, and bot
-  accounts are listed with their `[bot]` suffix.
-  Sources: https://docs.coderabbit.ai/reference/configuration and
-  https://docs.coderabbit.ai/configuration/auto-review
-- A related key, `reviews.auto_review.ignore_title_keywords`, skips PRs whose title contains
-  any of the listed keywords (case-insensitive).
-
-A `.coderabbit.yaml` in this repository would only configure reviews of this repository, so
-none is added. To add the setting later, put this in the repository where CodeRabbit is
-installed as `.coderabbit.yaml` at its root, or in a new org `coderabbit` repository to cover
-every repository CodeRabbit is installed on:
-
-```yaml
-# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
-reviews:
-  auto_review:
-    ignore_usernames:
-      - "speedbay-fleet-sync[bot]"
-      - "dependabot[bot]"
-```
-
 ## Editing
 
 Commits go straight to `main`; this repository is not PR-gated. Keep forms within GitHub's
